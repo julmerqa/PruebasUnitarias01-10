@@ -13,13 +13,13 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "upeu_roles")
 public class Rol {
-    public enum RolNombre { ADMIN, USER, DBA}
+    public enum RolNombre { ADMIN, USER, DBA, PRUEBAS1, PRUEBAS2, PRUBAS3}
     @Id
     @Column(name = "id_rol")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idRol;
 
-    @Column(name = "nombre", nullable = false, length = 60)
+    @Column(name = "nombre", nullable = false, unique = true, length = 60)
     @Enumerated(EnumType.STRING)
     private RolNombre nombre;
 

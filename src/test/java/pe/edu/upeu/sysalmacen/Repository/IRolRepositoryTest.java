@@ -23,6 +23,9 @@ public class IRolRepositoryTest {
 
     @BeforeEach
     public void setUp() {
+
+
+
         Rol rol = new Rol();
         rol.setNombre(Rol.RolNombre.ADMIN);
         rol.setDescripcion("Administrador del sistema");
@@ -116,23 +119,23 @@ public class IRolRepositoryTest {
     public void testGuardarTodosLosRoles() {
         // Crear todos los tipos de roles
         Rol rolUser = new Rol();
-        rolUser.setNombre(Rol.RolNombre.USER);
-        rolUser.setDescripcion("Usuario estándar");
-        
+        rolUser.setNombre(Rol.RolNombre.PRUEBAS2);
+        rolUser.setDescripcion("UsuarioO estándar");
+
         Rol rolDba = new Rol();
-        rolDba.setNombre(Rol.RolNombre.DBA);
-        rolDba.setDescripcion("Administrador de base de datos");
-        
+        rolDba.setNombre(Rol.RolNombre.PRUBAS3);
+        rolDba.setDescripcion("AdministradorR de base de datos");
+
         Rol guardadoUser = rolRepository.save(rolUser);
         Rol guardadoDba = rolRepository.save(rolDba);
-        
+
         assertEquals(Rol.RolNombre.USER, guardadoUser.getNombre());
         assertEquals(Rol.RolNombre.DBA, guardadoDba.getNombre());
-        
+
         // Verificar que se pueden buscar por nombre
         Optional<Rol> rolUserEncontrado = rolRepository.findByNombre(Rol.RolNombre.USER);
         Optional<Rol> rolDbaEncontrado = rolRepository.findByNombre(Rol.RolNombre.DBA);
-        
+
         assertTrue(rolUserEncontrado.isPresent());
         assertTrue(rolDbaEncontrado.isPresent());
     }
